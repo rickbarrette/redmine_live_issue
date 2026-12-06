@@ -1,0 +1,24 @@
+en:
+  setting_live_issue_overwrite: Apply my changes anyway
+  text_live_issue_overwrite_info: "Who may still overwrite someone else's change when both changed the same field. Changes to different fields are always merged."
+  label_live_issue_overwrite_everyone: Everyone (as Redmine)
+  label_live_issue_overwrite_admins: Administrators only
+  label_live_issue_overwrite_nobody: Nobody
+  setting_live_issue_poll_seconds: Check for changes every (seconds)
+  text_live_issue_poll_seconds_info: How often an open issue checks whether someone else changed it.
+  notice_live_issue_merged: "%{people} changed %{fields} meanwhile: kept their change."
+  label_live_issue_someone: Someone
+  label_live_issue_you: You
+  text_live_issue_clashes: "You and someone else both changed these fields. Change them in the form below if needed and submit again."
+  label_live_issue_theirs: Now
+  label_live_issue_yours: Yours
+  text_live_issue_kept: "Their changes to %{fields} were kept: the form shows them now."
+  text_live_issue_overwrite_clashes: "Apply my values for the fields above anyway"
+  text_live_issue_changed: "%{name} changed %{fields}."
+  text_live_issue_changed_noted: "%{name} changed %{fields}, and added a note."
+  label_live_issue_and: " and "
+  text_live_issue_noted: "%{name} added a note."
+  text_live_issue_form_updated: "Fields you haven't changed in the edit form are up to date; saving keeps both your changes and theirs."
+  label_live_issue_reload: Reload
+  text_live_issue_page_current: "The issue below is up to date."
+  label_live_issue_field: Field

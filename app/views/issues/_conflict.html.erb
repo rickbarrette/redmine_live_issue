@@ -1,0 +1,58 @@
+<%# Redmine's conflict page (issues/_conflict), from redmine_live_issue: it comes up only when both changed the same
+    field (other changes were merged), lists those fields with both values, and offers "Apply my changes anyway"
+    only as the overwrite setting allows %>
+<% clashes = @live_issue_merge&.clashes.to_a %>
+<% content_for :header_tags do %><%= stylesheet_link_tag 'live_issue', plugin: 'redmine_live_issue' %><% end %>
+<div class="conflict">
+  <%= notice_icon('warning') %>
+  <%= l(:notice_issue_update_conflict) %>
+  <% if clashes.any? %>
+    <div class="live-issue-clashes">
+      <p><strong><%= l(:text_live_issue_clashes) %></strong></p>
+      <table class="list">
+        <thead><tr><th><%= l(:label_live_issue_field) %></th><th><%= l(:label_live_issue_theirs) %></th><th><%= l(:label_live_issue_yours) %></th></tr></thead>
+        <tbody>
+        <% clashes.each do |field| %>
+          <tr>
+            <td><%= RedmineLiveIssue.field_label(field.key) %></td>
+            <td><%= live_issue_value_text(@issue, field.key, field.current) %></td>
+            <td><%= live_issue_value_text(@issue, field.key, field.submitted) %></td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+      <% if @live_issue_merge.kept.any? %>
+        <p><%= l(:text_live_issue_kept, fields: @live_issue_merge.kept.map { |f| RedmineLiveIssue.field_label(f.key) }.to_sentence) %></p>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @conflict_journals.present? %>
+    <div class="conflict-details">
+    <% @conflict_journals.sort_by(&:id).each do |journal| %>
+      <div class="conflict-journal">
+      <p><%= authoring journal.created_on, journal.user, :label => :label_updated_time_by %></p>
+      <% if journal.details.any? %>
+      <ul class="details">
+        <% details_to_strings(journal.details).each do |string| %>
+         <li><%= string %></li>
+        <% end %>
+      </ul>
+      <% end %>
+      <div class="wiki">
+        <%= textilizable(journal, :notes) unless journal.notes.blank? %>
+      </div>
+      </div>
+    <% end %>
+    </div>
+  <% end %>
+</div>
+<p>
+  <% if RedmineLiveIssue.overwrite_allowed?(User.current) %>
+  <label><%= radio_button_tag 'conflict_resolution', 'overwrite' %> <%= l(clashes.any? ? :text_live_issue_overwrite_clashes : :text_issue_conflict_resolution_overwrite) %></label><br />
+  <% end %>
+  <% if @issue.notes.present? %>
+  <label><%= radio_button_tag 'conflict_resolution', 'add_notes' %> <%= l(:text_issue_conflict_resolution_add_notes) %></label><br />
+  <% end %>
+  <label><%= radio_button_tag 'conflict_resolution', 'cancel' %> <%= l(:text_issue_conflict_resolution_cancel, :link => link_to_issue(@issue, :subject => false)).html_safe %></label>
+</p>
+<p><%= submit_tag l(:button_submit) %></p>

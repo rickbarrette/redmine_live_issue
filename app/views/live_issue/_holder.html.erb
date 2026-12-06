@@ -1,0 +1,14 @@
+<% content_for :header_tags do %>
+  <%= javascript_include_tag 'live_issue', plugin: 'redmine_live_issue' %>
+  <%= stylesheet_link_tag 'live_issue', plugin: 'redmine_live_issue' %>
+<% end %>
+<%= tag.div id: 'live-issue', hidden: true,
+            data: { url: issue_live_changes_path(issue), since: issue.last_journal_id.to_s,
+                    seconds: RedmineLiveIssue.poll_seconds,
+                    labels: { changed: l(:text_live_issue_changed, name: '%{name}', fields: '%{fields}'),
+                              changedNoted: l(:text_live_issue_changed_noted, name: '%{name}', fields: '%{fields}'),
+                              noted: l(:text_live_issue_noted, name: '%{name}'),
+                              and: l(:label_live_issue_and),
+                              updated: l(:text_live_issue_form_updated),
+                              reload: l(:label_live_issue_reload),
+                              current: l(:text_live_issue_page_current) }.to_json } %>

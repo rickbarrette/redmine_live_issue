@@ -1,0 +1,13 @@
+<% s = RedmineLiveIssue.settings %>
+<p>
+  <label for="settings_overwrite"><%= l(:setting_live_issue_overwrite) %></label>
+  <%= select_tag 'settings[overwrite]',
+                 options_for_select(RedmineLiveIssue::OVERWRITE_CHOICES.map { |c| [l("label_live_issue_overwrite_#{c}"), c] }, RedmineLiveIssue.overwrite),
+                 id: 'settings_overwrite' %>
+  <em class="info"><%= l(:text_live_issue_overwrite_info) %></em>
+</p>
+<p>
+  <label for="settings_poll_seconds"><%= l(:setting_live_issue_poll_seconds) %></label>
+  <%= number_field_tag 'settings[poll_seconds]', s['poll_seconds'], min: 10, max: 600, id: 'settings_poll_seconds', size: 4 %>
+  <em class="info"><%= l(:text_live_issue_poll_seconds_info) %></em>
+</p>
