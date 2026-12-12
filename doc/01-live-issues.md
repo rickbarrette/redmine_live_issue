@@ -20,4 +20,5 @@ If you both changed the same field to different values (say, they set the status
 * To go with yours, check with them first. Then reload the issue (your other changes are saved once you submit with theirs) and change the field again.
 * Your notes are never lost: **Add my notes and discard my other changes** saves just the note.
 
-**Apply my changes anyway** overwrites their change, and is available to {{qbo_value(live_issue.overwrite)}}.
+> [!CAUTION]
+> **Apply my changes anyway** overwrites their change, and is available to {{qbo_value(live_issue.overwrite)}}.
