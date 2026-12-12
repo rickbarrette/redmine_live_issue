@@ -13,7 +13,7 @@ Redmine::Plugin.register :redmine_live_issue do
   author 'Rick Barrette'
   description 'Issues that stay current: saving a form opened before someone else\'s change merges the two instead ' \
               'of overwriting, and an open issue shows changes as they happen'
-  version '2026.12.1'
+  version '2026.12.2'
   url 'https://github.com/rickbarrette/redmine_live_issue'
   author_url 'https://barrettefabrication.com'
   requires_redmine version_or_higher: '6.0.0'
