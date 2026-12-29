@@ -15,6 +15,11 @@
     var labels = JSON.parse(holder.getAttribute('data-labels') || '{}');
     var timer = null;
     var busy = false;
+    // When a check was last answered 401 (signed out), or 0. The page then stops checking by itself: a proxy that
+    // counts 401s (fail2ban) would shut out the whole address. Coming back to the page checks again, at most every
+    // 5 minutes, in case they signed in in another tab.
+    var signedOutAt = 0;
+    var SIGNED_OUT_WAIT = 300000;
     var shown = '';
     var formCurrent = true;
     var pageCurrent = false;
@@ -178,14 +183,17 @@
 
     function schedule() {
       window.clearTimeout(timer);
-      if (document.visibilityState === 'visible') timer = window.setTimeout(check, seconds * 1000);
+      if (!signedOutAt && document.visibilityState === 'visible') timer = window.setTimeout(check, seconds * 1000);
     }
 
     function check() {
-      if (busy) return;
+      if (busy || (signedOutAt && Date.now() - signedOutAt < SIGNED_OUT_WAIT)) return;
       busy = true;
       fetch(url + '?since=' + encodeURIComponent(since), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
-        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) {
+          signedOutAt = r.status === 401 ? Date.now() : 0;
+          return r.ok ? r.json() : null;
+        })
         .then(function (data) {
           if (!data || !data.changes.length) return;
           formCurrent = updateForm(data.values || []) && formCurrent;
