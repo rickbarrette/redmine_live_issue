@@ -21,9 +21,10 @@ module RedmineLiveIssue
       names = merged.map { |field| RedmineLiveIssue.field_label(field.key) }
       people = @issue.journals_after(params[:last_journal_id]).where.not(user_id: User.current.id)
                      .includes(:user).map { |j| j.user.name }.uniq
-      flash[:notice] = [flash[:notice], l(:notice_live_issue_merged, fields: names.to_sentence,
-                                          people: people.presence&.to_sentence || l(:label_live_issue_someone))]
-                       .compact.join(' ')
+      message = l(:notice_live_issue_merged, fields: names.to_sentence,
+                                             people: people.presence&.to_sentence || l(:label_live_issue_someone))
+      # Redmine shows flash messages as HTML, and the names are what people typed
+      flash[:notice] = [flash[:notice], ERB::Util.h(message)].compact.join(' ')
     end
 
     private
